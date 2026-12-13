@@ -1,0 +1,6 @@
+{
+  "name": "Café Marina — Bruin Café in Aalst",
+  "description": "Een echt Aalsters bruin café in de Nedermolenstraat 7. Koud bier, gezellige sfeer, drankenkaart en openingsuren.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

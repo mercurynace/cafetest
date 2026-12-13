@@ -1,0 +1,1037 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Café Marina — Bruin Café in Aalst</title>
+    <meta
+      name="description"
+      content="Een echt Aalsters bruin café in de Nedermolenstraat 7. Koud bier, gezellige sfeer, drankenkaart en openingsuren."
+    />
+    <meta property="og:title" content="Café Marina — Bruin Café in Aalst" />
+    <meta
+      property="og:description"
+      content="Een echt Aalsters bruin café in de Nedermolenstraat 7. Koud bier, gezellige sfeer, drankenkaart en openingsuren."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Caveat:wght@600;700&family=Lato:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <!-- 1. STICKY HEADER -->
+      <header class="site-header">
+        <div class="container header-inner">
+          <a href="#home" class="brand">
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M17 11h1a3 3 0 0 1 0 6h-1" />
+              <path d="M9 12v6" />
+              <path d="M13 12v6" />
+              <path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z" />
+              <path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8" />
+            </svg>
+            <span>Café Marina</span>
+          </a>
+
+          <nav id="desktop-nav" class="desktop-nav" aria-label="Hoofdnavigatie">
+            <a href="#home" data-i18n="navHome">Home</a>
+            <a href="#menu" data-i18n="navMenu">Menu</a>
+            <a href="#sfeer" data-i18n="navSfeer">Sfeer</a>
+            <a href="#openingsuren" data-i18n="navHours">Openingsuren</a>
+            <a href="#contact" data-i18n="navContact">Contact</a>
+          </nav>
+
+          <div class="header-actions">
+            <div
+              id="lang-toggle-group"
+              class="lang-toggle"
+              role="group"
+              aria-label="Taalkeuze"
+            >
+              <button
+                type="button"
+                id="lang-nl"
+                class="lang-btn is-active"
+                aria-pressed="true"
+              >
+                NL
+              </button>
+              <button
+                type="button"
+                id="lang-en"
+                class="lang-btn"
+                aria-pressed="false"
+              >
+                EN
+              </button>
+            </div>
+
+            <a href="tel:+3252357944" class="btn btn-primary header-call-desktop">
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span data-i18n="callUs">Bel ons</span>
+            </a>
+
+            <button
+              type="button"
+              id="mobile-menu-btn"
+              class="hamburger-btn"
+              aria-expanded="false"
+              aria-controls="mobile-nav-drawer"
+              aria-label="Open menu"
+            >
+              <svg
+                class="icon icon-menu"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <line x1="4" x2="20" y1="12" y2="12" />
+                <line x1="4" x2="20" y1="6" y2="6" />
+                <line x1="4" x2="20" y1="18" y2="18" />
+              </svg>
+              <svg
+                class="icon icon-close"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <nav
+          id="mobile-nav-drawer"
+          class="mobile-drawer"
+          aria-label="Mobiele navigatie"
+        >
+          <ul>
+            <li><a href="#home" class="nav-link" data-i18n="navHome">Home</a></li>
+            <li><a href="#menu" class="nav-link" data-i18n="navMenu">Menu</a></li>
+            <li><a href="#sfeer" class="nav-link" data-i18n="navSfeer">Sfeer</a></li>
+            <li><a href="#openingsuren" class="nav-link" data-i18n="navHours">Openingsuren</a></li>
+            <li><a href="#contact" class="nav-link" data-i18n="navContact">Contact</a></li>
+          </ul>
+          <a href="tel:+3252357944" class="btn btn-primary mobile-drawer-call">
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <span data-i18n="callUsFull">Bel ons (+32 52 35 79 44)</span>
+          </a>
+        </nav>
+      </header>
+
+      <main class="page-main">
+        <!-- 2. HERO SECTION -->
+        <section id="home" class="hero wood-texture">
+          <div class="container hero-grid">
+            <div class="hero-copy">
+              <h1 class="hero-title" data-i18n="heroTitle">Welkom in Café Marina</h1>
+              <p class="hero-subtitle" data-i18n="heroSubtitle">
+                Een echt Aalsters café. Koud bier, gezellige sfeer.
+              </p>
+
+              <div class="hero-cta-row">
+                <a href="#menu" class="btn btn-primary">
+                  <span data-i18n="heroCtaMenu">Bekijk onze kaart</span>
+                </a>
+                <a href="#contact" class="btn btn-outline-cream">
+                  <span data-i18n="heroCtaFind">Hoe vind je ons?</span>
+                </a>
+              </div>
+
+              <div class="hero-markers">
+                <span data-i18n="badgeDog">Hondvriendelijk</span>
+                <span aria-hidden="true" class="marker-dot">·</span>
+                <span data-i18n="badgeCozy">Gezellig</span>
+                <span aria-hidden="true" class="marker-dot">·</span>
+                <span data-i18n="badgeTrad">Traditioneel café</span>
+              </div>
+            </div>
+
+            <div class="hero-media">
+              <figure class="hero-figure">
+                <img
+                  src="images/centre-table.png"
+                  alt="Interieur van Café Marina met houten lambrisering en groene hanglampen"
+                  data-i18n-alt="heroAlt"
+                  data-has-fallback="true"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="img-fallback" aria-hidden="true">
+                  <svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M17 11h1a3 3 0 0 1 0 6h-1" />
+                    <path d="M9 12v6" />
+                    <path d="M13 12v6" />
+                    <path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z" />
+                    <path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8" />
+                  </svg>
+                  <span class="img-fallback-title">Café Marina</span>
+                </div>
+                <figcaption class="hero-caption" data-i18n="heroPhotoCaption">
+                  Houten lambrisering, groene hanglampen &amp; grote centrale tafel
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- GOLD DIVIDER -->
+        <div class="gold-divider" aria-hidden="true">
+          <div class="gold-divider-line"></div>
+          <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M17 11h1a3 3 0 0 1 0 6h-1" />
+            <path d="M9 12v6" />
+            <path d="M13 12v6" />
+            <path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z" />
+            <path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8" />
+          </svg>
+          <div class="gold-divider-line"></div>
+        </div>
+
+        <!-- 3. OVER ONS (ABOUT) -->
+        <section id="over-ons" class="container about-grid">
+          <div class="about-content">
+            <h2 class="section-heading" data-i18n="aboutTitle">Over Café Marina</h2>
+            <p class="about-copy" data-i18n="aboutText">
+              In Café Marina stap je binnen in een écht Vlaams bruin café waar buurtbewoners en voorbijgangers elkaar treffen aan de toog of rond de grote tafel. Onder het warme licht van de groene lampen proef je de nostalgie van vroeger, met een mooie keuze aan Belgische bieren en een fris getapt pintje. Iedereen is welkom voor een goed gesprek, een spelletje of gewoon om rustig van het leven te genieten.
+            </p>
+
+            <div class="feature-grid">
+              <div class="feature-box">
+                <svg
+                  class="icon feature-icon-green"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M11.25 16.25h1.5L12 17z" />
+                  <path d="M16 14v.5" />
+                  <path d="M4.42 11.247A13.152 13.152 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444a11.702 11.702 0 0 0-.493-3.309" />
+                  <path d="M8 14v.5" />
+                  <path d="M8.5 8.5c-.384 1.05-1.083 2.028-2.344 2.5-1.931.722-3.576-.297-3.656-1-.113-.994 1.177-6.53 4-7 1.923-.321 3.651.845 3.651 2.235A7.497 7.497 0 0 1 14 5.277c0-1.39 1.844-2.598 3.767-2.277 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.45-2.239-2.5" />
+                </svg>
+                <span data-i18n="featDog">Hondvriendelijk</span>
+              </div>
+              <div class="feature-box">
+                <svg
+                  class="icon feature-icon-gold"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+                  <path d="M20 3v4" />
+                  <path d="M22 5h-4" />
+                  <path d="M4 17v2" />
+                  <path d="M5 18H3" />
+                </svg>
+                <span data-i18n="featCozy">Gezellig interieur</span>
+              </div>
+              <div class="feature-box">
+                <svg
+                  class="icon feature-icon-red"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M17 11h1a3 3 0 0 1 0 6h-1" />
+                  <path d="M9 12v6" />
+                  <path d="M13 12v6" />
+                  <path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z" />
+                  <path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8" />
+                </svg>
+                <span data-i18n="featBeer">Belgische bieren</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-streetview-wrap">
+            <div class="streetview-frame-box">
+              <iframe
+                id="streetview-frame"
+                src="https://maps.google.com/maps?layer=c&cbll=50.93445,4.12624&cbp=12,0,,0,0&hl=nl&output=svembed"
+                width="100%"
+                height="100%"
+                allowfullscreen
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Google Street View van Café Marina, Nedermolenstraat 7, Aalst"
+                class="streetview-iframe"
+              ></iframe>
+            </div>
+          </div>
+        </section>
+
+        <!-- GOLD DIVIDER -->
+        <div class="gold-divider" aria-hidden="true">
+          <div class="gold-divider-line"></div>
+          <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M17 11h1a3 3 0 0 1 0 6h-1" />
+            <path d="M9 12v6" />
+            <path d="M13 12v6" />
+            <path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z" />
+            <path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8" />
+          </svg>
+          <div class="gold-divider-line"></div>
+        </div>
+
+        <!-- 4. DRANKENKAART (MENU) -->
+        <section id="menu" class="menu-section">
+          <div class="menu-header">
+            <h2 class="section-heading" data-i18n="menuTitle">Drankenkaart</h2>
+            <p class="section-handwritten" data-i18n="menuSubtitle">
+              Fris uit de frigo of warm geschonken
+            </p>
+          </div>
+
+          <div
+            id="menu-tablist"
+            class="menu-tabs"
+            role="tablist"
+            aria-label="Drankenkaart categorieën"
+          >
+            <button
+              type="button"
+              role="tab"
+              id="tab-vat"
+              data-cat="vat"
+              class="menu-tab-btn"
+              aria-selected="true"
+              aria-controls="panel-vat"
+              data-i18n="tabBottled"
+            >
+              Op fles
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-speciaal"
+              data-cat="speciaal"
+              class="menu-tab-btn"
+              aria-selected="false"
+              aria-controls="panel-speciaal"
+              data-i18n="tabSpecial"
+            >
+              33cl of 37cl bieren
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-fris"
+              data-cat="fris"
+              class="menu-tab-btn"
+              aria-selected="false"
+              aria-controls="panel-fris"
+              data-i18n="tabSoft"
+            >
+              Frisdranken
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-wijnen"
+              data-cat="wijnen"
+              class="menu-tab-btn"
+              aria-selected="false"
+              aria-controls="panel-wijnen"
+              data-i18n="tabWines"
+            >
+              Wijnen
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-warm"
+              data-cat="warm"
+              class="menu-tab-btn"
+              aria-selected="false"
+              aria-controls="panel-warm"
+              data-i18n="tabHot"
+            >
+              Warme dranken
+            </button>
+          </div>
+
+          <article class="menu-card">
+            <div role="tabpanel" id="panel-vat" class="menu-panel" aria-labelledby="tab-vat">
+              <h3 class="menu-panel-title" data-i18n="tabBottled">Op fles</h3>
+              <ul class="menu-list menu-list-two-col">
+                <li class="menu-item"><span class="menu-item-name">Hoegaarden</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price tabular-nums">€1,90</span></li>
+                <li class="menu-item"><span class="menu-item-name" data-i18n="itemHoegaardenRose">Hoegaarden rosé</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price tabular-nums">€1,90</span></li>
+                <li class="menu-item"><span class="menu-item-name">Jupiler</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price tabular-nums">€1,70</span></li>
+                <li class="menu-item"><span class="menu-item-name">Jupiler Bleu 0.0</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price tabular-nums">€1,90</span></li>
+                <li class="menu-item"><span class="menu-item-name">Palm</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price tabular-nums">€1,70</span></li>
+                <li class="menu-item"><span class="menu-item-name">Pee Klak</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price tabular-nums">€1,90</span></li>
+                <li class="menu-item"><span class="menu-item-name">Op-Ale</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price tabular-nums">€1,90</span></li>
+                <li class="menu-item"><span class="menu-item-name">Kriek Bellevue</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price tabular-nums">€1,90</span></li>
+                <li class="menu-item"><span class="menu-item-name">Rodenbach</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price tabular-nums">€1,90</span></li>
+                <li class="menu-item"><span class="menu-item-name">Bavik 33cl</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price tabular-nums">€1,90</span></li>
+                <li class="menu-item"><span class="menu-item-name">Carlsberg</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price tabular-nums">€2,50</span></li>
+                <li class="menu-item"><span class="menu-item-name">Carlsberg 0.0</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price tabular-nums">€2,50</span></li>
+                <li class="menu-item"><span class="menu-item-name">Stella Artois 0.0</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price tabular-nums">€1,90</span></li>
+              </ul>
+            </div>
+
+            <div role="tabpanel" id="panel-speciaal" class="menu-panel" aria-labelledby="tab-speciaal" hidden>
+              <h3 class="menu-panel-title" data-i18n="tabSpecial">33cl of 37cl bieren</h3>
+              <ul class="menu-list menu-list-two-col">
+                <li class="menu-item"><span class="menu-item-name">Duvel</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price tabular-nums">€3,50</span></li>
+                <li class="menu-item"><span class="menu-item-name">Orval</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price tabular-nums">€3,50</span></li>
+                <li class="menu-item"><span class="menu-item-name">Witkap</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price tabular-nums">€3,50</span></li>
+                <li class="menu-item"><span class="menu-item-name">Kwaremont</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price tabular-nums">€3,50</span></li>
+                <li class="menu-item"><span class="menu-item-name">Leffe Blond</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price tabular-nums">€3,50</span></li>
+                <li class="menu-item"><span class="menu-item-name">Leffe Bruin</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price tabular-nums">€3,50</span></li>
+                <li class="menu-item"><span class="menu-item-name">Affligem Blond</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price tabular-nums">€3,50</span></li>
+                <li class="menu-item"><span class="menu-item-name">Affligem Bruin</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price tabular-nums">€3,50</span></li>
+                <li class="menu-item"><span class="menu-item-name">Filou</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price tabular-nums">€3,50</span></li>
+              </ul>
+            </div>
+
+            <div role="tabpanel" id="panel-fris" class="menu-panel" aria-labelledby="tab-fris" hidden>
+              <h3 class="menu-panel-title" data-i18n="tabSoft">Frisdranken</h3>
+              <ul class="menu-list">
+                <li class="menu-item"><span class="menu-item-name" data-i18n="itemWater">Plat en bruiswater</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price tabular-nums">€1,70</span></li>
+                <li class="menu-item"><span class="menu-item-name">Coca-Cola</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price tabular-nums">€1,70</span></li>
+                <li class="menu-item"><span class="menu-item-name">Coca-Cola Light</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price tabular-nums">€1,70</span></li>
+                <li class="menu-item"><span class="menu-item-name">Fanta / Sprite</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price tabular-nums">€1,70</span></li>
+              </ul>
+            </div>
+
+            <div role="tabpanel" id="panel-wijnen" class="menu-panel" aria-labelledby="tab-wijnen" hidden>
+              <h3 class="menu-panel-title" data-i18n="tabWines">Wijnen</h3>
+              <ul class="menu-list">
+                <li class="menu-item"><span class="menu-item-name" data-i18n="itemPort">Porto wit/rood</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price tabular-nums">€2,50</span></li>
+                <li class="menu-item"><span class="menu-item-name" data-i18n="itemMartini">Martini wit</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price tabular-nums">€2,50</span></li>
+                <li class="menu-item"><span class="menu-item-name" data-i18n="itemWhiteWine">Witte wijn</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price tabular-nums">€2,50</span></li>
+                <li class="menu-item"><span class="menu-item-name">Cava</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price tabular-nums">€4,00</span></li>
+              </ul>
+            </div>
+
+            <div role="tabpanel" id="panel-warm" class="menu-panel" aria-labelledby="tab-warm" hidden>
+              <h3 class="menu-panel-title" data-i18n="tabHot">Warme dranken</h3>
+              <ul class="menu-list">
+                <li class="menu-item"><span class="menu-item-name" data-i18n="itemCoffee">Koffie / Deca</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price tabular-nums">€1,90</span></li>
+                <li class="menu-item"><span class="menu-item-name" data-i18n="itemTea">Thee</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price tabular-nums">€1,90</span></li>
+                <li class="menu-item"><span class="menu-item-name" data-i18n="itemChoco">Warme choco</span><span class="menu-dots" aria-hidden="true"></span><span class="menu-price tabular-nums">€1,90</span></li>
+              </ul>
+            </div>
+
+            <div class="menu-footer">
+              <p class="menu-footnote" data-i18n="menuFootnote">
+                Alle prijzen inclusief BTW · Geserveerd met zorg aan de toog.
+              </p>
+              <div class="cash-note">
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect width="20" height="12" x="2" y="6" rx="2" />
+                  <circle cx="12" cy="12" r="2" />
+                  <path d="M6 12h.01M18 12h.01" />
+                </svg>
+                <span data-i18n="menuCashNote">Enkel cash betaling (te bevestigen aan de toog)</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- GOLD DIVIDER -->
+        <div class="gold-divider" aria-hidden="true">
+          <div class="gold-divider-line"></div>
+          <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M17 11h1a3 3 0 0 1 0 6h-1" />
+            <path d="M9 12v6" />
+            <path d="M13 12v6" />
+            <path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z" />
+            <path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8" />
+          </svg>
+          <div class="gold-divider-line"></div>
+        </div>
+
+        <!-- 5. SFEER (GALLERY) -->
+        <section id="sfeer" class="container">
+          <div class="gallery-header">
+            <div>
+              <h2 class="section-heading" data-i18n="galleryTitle">Sfeer</h2>
+              <p class="section-handwritten" data-i18n="galleryCaption">
+                Zo gezellig is het bij ons
+              </p>
+            </div>
+            <p class="gallery-hint" data-i18n="galleryHint">
+              Klik op een foto om te vergroten
+            </p>
+          </div>
+
+          <div class="gallery-grid">
+            <button type="button" class="gallery-card" data-gallery-index="0">
+              <div class="gallery-thumb">
+                <img
+                  src="images/centre-table.png"
+                  alt="Interieur van Café Marina met groene hanglampen en houten lambrisering"
+                  data-i18n-alt="galAlt1"
+                  data-has-fallback="true"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="img-fallback" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 11h1a3 3 0 0 1 0 6h-1" /><path d="M9 12v6" /><path d="M13 12v6" /><path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z" /><path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8" /></svg>
+                  <span class="img-fallback-title" data-i18n="galLabel1">Groene hanglampen</span>
+                </div>
+                <span class="gallery-expand-badge" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-6-6m6 6v-4.8m0 4.8h-4.8" /><path d="M3 16.2V21m0 0h4.8M3 21l6-6" /><path d="M21 7.8V3m0 0h-4.8M21 3l-6 6" /><path d="M3 7.8V3m0 0h4.8M3 3l6 6" /></svg>
+                </span>
+              </div>
+              <p class="gallery-label" data-i18n="galLabel1">Groene hanglampen</p>
+            </button>
+
+            <button type="button" class="gallery-card" data-gallery-index="1">
+              <div class="gallery-thumb">
+                <img
+                  src="images/centre-table.png"
+                  alt="Gasten rond de grote centrale tafel met Belgische bieren en speelkaarten"
+                  data-i18n-alt="galAlt2"
+                  data-has-fallback="true"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="img-fallback" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 11h1a3 3 0 0 1 0 6h-1" /><path d="M9 12v6" /><path d="M13 12v6" /><path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z" /><path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8" /></svg>
+                  <span class="img-fallback-title" data-i18n="galLabel2">De grote centrale tafel</span>
+                </div>
+                <span class="gallery-expand-badge" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-6-6m6 6v-4.8m0 4.8h-4.8" /><path d="M3 16.2V21m0 0h4.8M3 21l6-6" /><path d="M21 7.8V3m0 0h-4.8M21 3l-6 6" /><path d="M3 7.8V3m0 0h4.8M3 3l6 6" /></svg>
+                </span>
+              </div>
+              <p class="gallery-label" data-i18n="galLabel2">De grote centrale tafel</p>
+            </button>
+
+            <button type="button" class="gallery-card" data-gallery-index="2">
+              <div class="gallery-thumb">
+                <img
+                  src="images/people-dining.png"
+                  alt="Gezellige toog met koperen tapkranen en buurtbewoners"
+                  data-i18n-alt="galAlt3"
+                  data-has-fallback="true"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="img-fallback" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 11h1a3 3 0 0 1 0 6h-1" /><path d="M9 12v6" /><path d="M13 12v6" /><path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z" /><path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8" /></svg>
+                  <span class="img-fallback-title" data-i18n="galLabel3">Gasten aan de toog</span>
+                </div>
+                <span class="gallery-expand-badge" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-6-6m6 6v-4.8m0 4.8h-4.8" /><path d="M3 16.2V21m0 0h4.8M3 21l6-6" /><path d="M21 7.8V3m0 0h-4.8M21 3l-6 6" /><path d="M3 7.8V3m0 0h4.8M3 3l6 6" /></svg>
+                </span>
+              </div>
+              <p class="gallery-label" data-i18n="galLabel3">Gasten aan de toog</p>
+            </button>
+
+            <button type="button" class="gallery-card" data-gallery-index="3">
+              <div class="gallery-thumb">
+                <img
+                  src="images/menu.png"
+                  alt="Fris pintje op een bierviltje naast de papieren drankenkaart"
+                  data-i18n-alt="galAlt4"
+                  data-has-fallback="true"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="img-fallback" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 11h1a3 3 0 0 1 0 6h-1" /><path d="M9 12v6" /><path d="M13 12v6" /><path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z" /><path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8" /></svg>
+                  <span class="img-fallback-title" data-i18n="galLabel4">Drankenkaart &amp; Jupiler</span>
+                </div>
+                <span class="gallery-expand-badge" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-6-6m6 6v-4.8m0 4.8h-4.8" /><path d="M3 16.2V21m0 0h4.8M3 21l6-6" /><path d="M21 7.8V3m0 0h-4.8M21 3l-6 6" /><path d="M3 7.8V3m0 0h4.8M3 3l6 6" /></svg>
+                </span>
+              </div>
+              <p class="gallery-label" data-i18n="galLabel4">Drankenkaart &amp; Jupiler</p>
+            </button>
+
+            <button type="button" class="gallery-card" data-gallery-index="4">
+              <div class="gallery-thumb">
+                <img
+                  src="images/facade.jpg"
+                  alt="Roodstenen trapgevel buitenzicht van Café Marina in Aalst"
+                  data-i18n-alt="galAlt5"
+                  data-has-fallback="true"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="img-fallback" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 11h1a3 3 0 0 1 0 6h-1" /><path d="M9 12v6" /><path d="M13 12v6" /><path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z" /><path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8" /></svg>
+                  <span class="img-fallback-title" data-i18n="galLabel5">Roodstenen trapgevel</span>
+                </div>
+                <span class="gallery-expand-badge" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-6-6m6 6v-4.8m0 4.8h-4.8" /><path d="M3 16.2V21m0 0h4.8M3 21l6-6" /><path d="M21 7.8V3m0 0h-4.8M21 3l-6 6" /><path d="M3 7.8V3m0 0h4.8M3 3l6 6" /></svg>
+                </span>
+              </div>
+              <p class="gallery-label" data-i18n="galLabel5">Roodstenen trapgevel</p>
+            </button>
+
+            <button type="button" class="gallery-card" data-gallery-index="5">
+              <div class="gallery-thumb">
+                <img
+                  src="images/bikers.png"
+                  alt="Fietsen geparkeerd voor de gevel van Café Marina"
+                  data-i18n-alt="galAlt6"
+                  data-has-fallback="true"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="img-fallback" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 11h1a3 3 0 0 1 0 6h-1" /><path d="M9 12v6" /><path d="M13 12v6" /><path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z" /><path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8" /></svg>
+                  <span class="img-fallback-title" data-i18n="galLabel6">Fietsen voor de deur</span>
+                </div>
+                <span class="gallery-expand-badge" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-6-6m6 6v-4.8m0 4.8h-4.8" /><path d="M3 16.2V21m0 0h4.8M3 21l6-6" /><path d="M21 7.8V3m0 0h-4.8M21 3l-6 6" /><path d="M3 7.8V3m0 0h4.8M3 3l6 6" /></svg>
+                </span>
+              </div>
+              <p class="gallery-label" data-i18n="galLabel6">Fietsen voor de deur</p>
+            </button>
+          </div>
+        </section>
+
+        <!-- 6. OPENINGSUREN (HOURS) -->
+        <section id="openingsuren" class="hours-section wood-texture">
+          <div class="hours-container">
+            <div class="hours-header">
+              <h2 class="section-heading" data-i18n="hoursTitle">Openingsuren</h2>
+              <div id="hours-live-badge" class="status-badge" role="status">
+                <span id="hours-live-text" data-i18n="hoursLive">Vandaag open tot 00:00</span>
+              </div>
+            </div>
+
+            <article class="hours-card">
+              <dl>
+                <div class="hours-row" data-day="1">
+                  <dt><span data-i18n="dayMon">Maandag</span><span class="today-tag" data-i18n="hoursTodayTag">· Vandaag</span></dt>
+                  <dd class="tabular-nums" data-i18n="timeWeekday">10:00 – 00:00</dd>
+                </div>
+                <div class="hours-row" data-day="2">
+                  <dt><span data-i18n="dayTue">Dinsdag</span><span class="today-tag" data-i18n="hoursTodayTag">· Vandaag</span></dt>
+                  <dd class="tabular-nums" data-i18n="timeClosed">Gesloten</dd>
+                </div>
+                <div class="hours-row" data-day="3">
+                  <dt><span data-i18n="dayWed">Woensdag</span><span class="today-tag" data-i18n="hoursTodayTag">· Vandaag</span></dt>
+                  <dd class="tabular-nums" data-i18n="timeClosed">Gesloten</dd>
+                </div>
+                <div class="hours-row" data-day="4">
+                  <dt><span data-i18n="dayThu">Donderdag</span><span class="today-tag" data-i18n="hoursTodayTag">· Vandaag</span></dt>
+                  <dd class="tabular-nums" data-i18n="timeWeekday">10:00 – 00:00</dd>
+                </div>
+                <div class="hours-row" data-day="5">
+                  <dt><span data-i18n="dayFri">Vrijdag</span><span class="today-tag" data-i18n="hoursTodayTag">· Vandaag</span></dt>
+                  <dd class="tabular-nums" data-i18n="timeWeekday">10:00 – 00:00</dd>
+                </div>
+                <div class="hours-row" data-day="6">
+                  <dt><span data-i18n="daySat">Zaterdag</span><span class="today-tag" data-i18n="hoursTodayTag">· Vandaag</span></dt>
+                  <dd class="tabular-nums" data-i18n="timeSat">10:00 – 00:30</dd>
+                </div>
+                <div class="hours-row" data-day="0">
+                  <dt><span data-i18n="daySun">Zondag</span><span class="today-tag" data-i18n="hoursTodayTag">· Vandaag</span></dt>
+                  <dd class="tabular-nums" data-i18n="timeSun">09:30 – 00:30</dd>
+                </div>
+              </dl>
+
+              <div class="hours-card-footer">
+                <p class="dog-note">
+                  <svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="11" cy="4" r="2" />
+                    <circle cx="18" cy="8" r="2" />
+                    <circle cx="20" cy="16" r="2" />
+                    <path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z" />
+                  </svg>
+                  <span data-i18n="hoursDog">Hond welkom</span>
+                </p>
+                <p class="hours-footnote" data-i18n="hoursFootnote">
+                  Vragen? Bel gerust op +32 52 35 79 44.
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 7. LOCATIE & CONTACT -->
+        <section id="contact" class="container contact-section">
+          <h2 class="section-heading" data-i18n="contactTitle">Locatie &amp; Contact</h2>
+
+          <div class="contact-grid">
+            <article class="contact-card">
+              <div class="contact-info">
+                <div class="contact-row">
+                  <svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  <div>
+                    <p class="contact-name">Café Marina</p>
+                    <p data-i18n="contactAddress">Nedermolenstraat 7, 9310 Aalst, België</p>
+                  </div>
+                </div>
+
+                <div class="contact-row">
+                  <svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                  <a href="tel:+3252357944" class="contact-phone-link tabular-nums">
+                    +32 52 35 79 44
+                  </a>
+                </div>
+
+                <p class="bike-note">
+                  <svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="18.5" cy="17.5" r="3.5" />
+                    <circle cx="5.5" cy="17.5" r="3.5" />
+                    <circle cx="15" cy="5" r="1" />
+                    <path d="M12 17.5V14l-3-3 4-3 2 3h2" />
+                  </svg>
+                  <span data-i18n="contactBike">Gemakkelijk te bereiken met de fiets</span>
+                </p>
+              </div>
+
+              <div class="contact-actions">
+                <a
+                  href="https://www.google.com/maps/dir/?api=1&destination=Nedermolenstraat+7,+9310+Aalst,+Belgi%C3%AB"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary"
+                >
+                  <svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <polygon points="3 11 22 2 13 21 11 13 3 11" />
+                  </svg>
+                  <span data-i18n="contactRoute">Route plannen</span>
+                </a>
+                <a href="tel:+3252357944" class="btn btn-outline-brown tabular-nums">
+                  <svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                  <span data-i18n="contactCallBtn">Bel +32 52 35 79 44</span>
+                </a>
+              </div>
+            </article>
+
+            <div class="map-embed-wrap">
+              <div class="map-embed-card">
+                <iframe
+                  id="maps-frame"
+                  src="https://www.google.com/maps?q=Caf%C3%A9+Marina,+Nedermolenstraat+7,+9310+Aalst&z=17&hl=nl&output=embed"
+                  width="100%"
+                  height="400"
+                  allowfullscreen
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  title="Café Marina op Google Maps"
+                  class="map-embed-iframe"
+                ></iframe>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- 8. FOOTER -->
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <div>
+            <p class="footer-brand">Café Marina</p>
+            <p class="footer-address">
+              <span data-i18n="contactAddress">Nedermolenstraat 7, 9310 Aalst, België</span>
+              — Tel: <span class="tabular-nums">+32 52 35 79 44</span>
+            </p>
+          </div>
+
+          <div class="footer-meta">
+            <span class="demo-badge" data-i18n="footerDemo">
+              Demo-website. Niet de officiële site.
+            </span>
+            <p class="footer-copy" data-i18n="footerCopy">© 2026 Café Marina Aalst</p>
+          </div>
+        </div>
+      </footer>
+
+      <!-- STICKY MOBILE BOTTOM BAR -->
+      <div class="mobile-sticky-bar">
+        <a href="tel:+3252357944" class="btn btn-primary">
+          <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          <span data-i18n="stickyCall">Bel ons</span>
+        </a>
+        <a
+          href="https://www.google.com/maps/dir/?api=1&destination=Nedermolenstraat+7,+9310+Aalst,+Belgi%C3%AB"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline-cream"
+        >
+          <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <polygon points="3 11 22 2 13 21 11 13 3 11" />
+          </svg>
+          <span data-i18n="stickyRoute">Route</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- LIGHTBOX MODAL -->
+    <div
+      id="lightbox-modal"
+      class="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lightbox-title"
+      hidden
+    >
+      <div id="lightbox-dialog" class="lightbox-dialog">
+        <div class="lightbox-top">
+          <div>
+            <h3 id="lightbox-title" class="lightbox-title">Foto</h3>
+            <p id="lightbox-counter" class="lightbox-counter tabular-nums">1 / 6</p>
+          </div>
+          <button
+            type="button"
+            id="lightbox-close"
+            class="lightbox-close"
+            aria-label="Sluit foto"
+            data-i18n-aria="lightboxClose"
+          >
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="lightbox-media">
+          <img
+            id="lightbox-img"
+            src="images/centre-table.png"
+            alt="Café Marina foto"
+            data-has-fallback="true"
+            referrerpolicy="no-referrer"
+          />
+          <div id="lightbox-fallback" class="img-fallback" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 11h1a3 3 0 0 1 0 6h-1" /><path d="M9 12v6" /><path d="M13 12v6" /><path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z" /><path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8" /></svg>
+            <span id="lightbox-fallback-title" class="img-fallback-title">Café Marina</span>
+          </div>
+        </div>
+
+        <div class="lightbox-bottom">
+          <p id="lightbox-desc" class="lightbox-desc"></p>
+          <div class="lightbox-nav">
+            <button
+              type="button"
+              id="lightbox-prev"
+              class="lightbox-nav-btn"
+              aria-label="Vorige foto"
+              data-i18n-aria="lightboxPrev"
+            >
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              id="lightbox-next"
+              class="lightbox-nav-btn"
+              aria-label="Volgende foto"
+              data-i18n-aria="lightboxNext"
+            >
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

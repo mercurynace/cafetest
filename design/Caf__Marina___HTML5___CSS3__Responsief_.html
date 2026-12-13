@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Marina — Bruin Café in Aalst</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Caveat:wght@600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       Café Marina — CSS3 Design Tokens & Base Reset
+       ========================================================================== */
+    :root {
+      --color-primary: #4A2C17;
+      --color-on-primary: #F5EBDD;
+      --color-mahogany: #2E1A0E;
+      --color-on-mahogany: #F5EBDD;
+      --color-secondary: #A23B2A;
+      --color-on-secondary: #FBF4EA;
+      --color-secondary-hover: #832516;
+      --color-tertiary: #2F5D3A;
+      --color-on-tertiary: #F5EBDD;
+      --color-gold: #C9A24B;
+      --color-on-gold: #2E1A0E;
+      --color-surface: #F5EBDD;
+      --color-surface-low: #FBF4EA;
+      --color-surface-card: #EFE2CE;
+      --color-surface-high: #E5D3B8;
+      --color-on-surface: #2E1A0E;
+      --color-on-surface-muted: #543B28;
+      --color-border: #C9B397;
+
+      --font-serif: "Bitter", Georgia, serif;
+      --font-hand: "Caveat", cursive;
+      --font-sans: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-pill: 9999px;
+
+      --shadow-sm: 0 2px 6px rgba(46, 26, 14, 0.08);
+      --shadow-md: 0 6px 18px rgba(46, 26, 14, 0.14);
+      --transition-fast: 150ms ease-out;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--color-on-surface);
+      background-color: var(--color-surface);
+      background-image: radial-gradient(rgba(74, 44, 23, 0.045) 1px, transparent 0);
+      background-size: 16px 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, p, ul, dl, dd {
+      margin: 0;
+    }
+
+    ul {
+      padding: 0;
+      list-style: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--color-gold);
+      outline-offset: 2px;
+    }
+
+    .icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .icon-lg {
+      width: 36px;
+      height: 36px;
+    }
+
+    .wood-texture {
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(46, 26, 14, 0.14) 0px,
+        rgba(46, 26, 14, 0.14) 2px,
+        transparent 2px,
+        transparent 28px
+      );
+    }
+
+    .page-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 72px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ==========================================================================
+       Buttons & Badges
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 12px 22px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 1.2;
+      border: 2px solid transparent;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .btn-primary {
+      background-color: var(--color-secondary);
+      color: var(--color-on-secondary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--color-secondary-hover);
+    }
+
+    .btn-outline-cream {
+      background-color: transparent;
+      color: var(--color-on-mahogany);
+      border-color: var(--color-on-mahogany);
+    }
+
+    .btn-outline-cream:hover {
+      background-color: var(--color-primary);
+    }
+
+    .btn-outline-brown {
+      background-color: var(--color-surface-card);
+      color: var(--color-primary);
+      border-color: var(--color-primary);
+    }
+
+    .btn-outline-brown:hover {
+      background-color: var(--color-surface-high);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .badge-hero {
+      background-color: var(--color-primary);
+      color: var(--color-on-primary);
+      border: 1px solid rgba(201, 162, 75, 0.55);
+    }
+
+    .badge-live {
+      background-color: var(--color-tertiary);
+      color: var(--color-on-tertiary);
+    }
+
+    .badge-live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--color-gold);
+    }
+
+    /* ==========================================================================
+       1. Header & Navigation
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--color-primary);
+      color: var(--color-on-primary);
+      border-bottom: 1px solid rgba(201, 162, 75, 0.45);
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--color-on-primary);
+    }
+
+    .brand .icon {
+      width: 26px;
+      height: 26px;
+      color: var(--color-gold);
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .desktop-nav a {
+      font-weight: 700;
+      font-size: 16px;
+      padding: 8px 4px;
+      transition: color var(--transition-fast);
+    }
+
+    .desktop-nav a:hover {
+      color: var(--color-gold);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--color-mahogany);
+      border: 1px solid rgba(201, 162, 75, 0.35);
+      border-radius: var(--radius-md);
+      padding: 2px;
+    }
+
+    .lang-btn {
+      min-height: 36px;
+      padding: 0 10px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--color-on-mahogany);
+      font-size: 14px;
+      font-weight: 700;
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .lang-btn.is-active {
+      background-color: var(--color-gold);
+      color: var(--color-on-gold);
+    }
+
+    .header-call-desktop {
+      display: none;
+    }
+
+    .hamburger-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background-color: var(--color-mahogany);
+      color: var(--color-on-mahogany);
+      border: 1px solid rgba(201, 162, 75, 0.35);
+    }
+
+    .mobile-drawer {
+      display: none;
+      background-color: var(--color-mahogany);
+      border-top: 1px solid rgba(201, 162, 75, 0.3);
+      padding: 16px 20px 20px;
+    }
+
+    .mobile-drawer.is-open {
+      display: block;
+    }
+
+    .mobile-drawer ul {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 16px;
+    }
+
+    .mobile-drawer a.nav-link {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      color: var(--color-on-mahogany);
+    }
+
+    .mobile-drawer a.nav-link:hover {
+      background-color: var(--color-primary);
+    }
+
+    /* ==========================================================================
+       2. Hero Section
+       ========================================================================== */
+    .hero {
+      background-color: var(--color-mahogany);
+      color: var(--color-on-mahogany);
+      padding: 36px 0 44px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: 34px;
+      line-height: 1.2;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-hand);
+      font-size: 28px;
+      line-height: 1.2;
+      font-weight: 700;
+      color: var(--color-gold);
+      margin-bottom: 24px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .photo-placeholder {
+      border-radius: var(--radius-lg);
+      padding: 28px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .photo-placeholder-dark {
+      background-color: rgba(74, 44, 23, 0.85);
+      border: 1px solid rgba(201, 162, 75, 0.55);
+      color: var(--color-on-primary);
+      min-height: 220px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .photo-placeholder-light {
+      background-color: var(--color-surface-card);
+      border: 2px solid var(--color-border);
+      color: var(--color-primary);
+      min-height: 240px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .photo-placeholder .label-title {
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .photo-placeholder .label-desc {
+      font-size: 15px;
+      opacity: 0.85;
+    }
+
+    /* ==========================================================================
+       Section Divider
+       ========================================================================== */
+    .gold-divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 36px 20px;
+      max-width: 1152px;
+      margin: 0 auto;
+    }
+
+    .gold-divider-line {
+      height: 1px;
+      flex: 1;
+      background-color: rgba(201, 162, 75, 0.65);
+    }
+
+    .gold-divider .icon {
+      color: var(--color-gold);
+      width: 22px;
+      height: 22px;
+    }
+
+    .section-heading {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      line-height: 1.25;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 12px;
+    }
+
+    .section-handwritten {
+      font-family: var(--font-hand);
+      font-size: 28px;
+      line-height: 1.2;
+      font-weight: 700;
+      color: var(--color-secondary);
+    }
+
+    /* ==========================================================================
+       3. Over Ons (About)
+       ========================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .about-copy {
+      font-size: 17px;
+      line-height: 1.65;
+      max-width: 62ch;
+      margin-bottom: 24px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .feature-box {
+      background-color: var(--color-surface-low);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--color-primary);
+    }
+
+    /* ==========================================================================
+       4. Drankenkaart (Menu)
+       ========================================================================== */
+    .menu-section {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .menu-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .menu-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .menu-tab-btn {
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+      background-color: var(--color-surface-card);
+      color: var(--color-primary);
+      font-weight: 700;
+      font-size: 15px;
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .menu-tab-btn:hover {
+      background-color: var(--color-surface-high);
+    }
+
+    .menu-tab-btn[aria-selected="true"] {
+      background-color: var(--color-primary);
+      color: var(--color-on-primary);
+      border-color: var(--color-primary);
+    }
+
+    .menu-card {
+      background-color: var(--color-surface-low);
+      border: 2px solid rgba(201, 162, 75, 0.75);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .menu-panel[hidden] {
+      display: none;
+    }
+
+    .menu-panel-title {
+      font-family: var(--font-hand);
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 16px;
+    }
+
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 17px;
+    }
+
+    .menu-dots {
+      flex: 1;
+      border-bottom: 2px dotted var(--color-border);
+    }
+
+    .menu-price {
+      font-weight: 700;
+      color: var(--color-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .menu-footer {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--color-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .menu-footnote {
+      font-size: 14px;
+      color: var(--color-on-surface-muted);
+    }
+
+    .cash-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-md);
+      background-color: var(--color-surface-card);
+      border: 1px solid var(--color-border);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+
+    /* ==========================================================================
+       5. Sfeer (Gallery)
+       ========================================================================== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .gallery-card {
+      background-color: var(--color-surface-low);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 10px;
+      text-align: left;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition-fast);
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .gallery-thumb {
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-md);
+      background-color: rgba(74, 44, 23, 0.92);
+      color: var(--color-on-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .gallery-thumb .icon {
+      width: 30px;
+      height: 30px;
+      color: var(--color-gold);
+    }
+
+    .gallery-label {
+      font-family: var(--font-hand);
+      font-size: 23px;
+      line-height: 1.15;
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+
+    /* ==========================================================================
+       6. Openingsuren
+       ========================================================================== */
+    .hours-section {
+      background-color: var(--color-primary);
+      color: var(--color-on-primary);
+      padding: 48px 0;
+      margin-top: 48px;
+    }
+
+    .hours-container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .hours-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .hours-header .section-heading {
+      color: var(--color-on-primary);
+      margin-bottom: 0;
+    }
+
+    .hours-card {
+      background-color: var(--color-surface-low);
+      color: var(--color-on-surface);
+      border: 1px solid rgba(201, 162, 75, 0.65);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hours-list > div {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--color-border);
+      font-size: 17px;
+    }
+
+    .hours-list > div:last-child {
+      border-bottom: none;
+    }
+
+    .hours-list dt {
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+
+    .hours-list dd {
+      color: var(--color-on-surface-muted);
+    }
+
+    .dog-note {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--color-tertiary);
+    }
+
+    /* ==========================================================================
+       7. Locatie & Contact
+       ========================================================================== */
+    .contact-section {
+      padding: 52px 0;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .contact-card {
+      background-color: var(--color-surface-low);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .contact-row .icon {
+      color: var(--color-secondary);
+      width: 24px;
+      height: 24px;
+      margin-top: 2px;
+    }
+
+    .contact-phone-link {
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--color-primary);
+      text-decoration: underline;
+      text-decoration-color: var(--color-gold);
+      text-underline-offset: 4px;
+    }
+
+    .bike-note {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--color-tertiary);
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ==========================================================================
+       8. Footer & Sticky Mobile Bar
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--color-mahogany);
+      color: var(--color-on-mahogany);
+      border-top: 1px solid rgba(201, 162, 75, 0.45);
+      padding: 36px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .demo-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      border-radius: var(--radius-md);
+      background-color: var(--color-primary);
+      border: 1px solid rgba(201, 162, 75, 0.55);
+      color: var(--color-gold);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .mobile-sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background-color: var(--color-mahogany);
+      border-top: 1px solid rgba(201, 162, 75, 0.55);
+      padding: 10px 16px;
+      display: flex;
+      gap: 12px;
+      box-shadow: 0 -4px 12px rgba(46, 26, 14, 0.2);
+    }
+
+    .mobile-sticky-bar .btn {
+      flex: 1;
+      min-height: 44px;
+      padding: 10px 12px;
+    }
+
+    /* ==========================================================================
+       Lightbox Modal
+       ========================================================================== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: rgba(46, 26, 14, 0.9);
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox[hidden] {
+      display: none;
+    }
+
+    .lightbox-dialog {
+      width: 100%;
+      max-width: 520px;
+      background-color: var(--color-surface-low);
+      border: 2px solid var(--color-gold);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .lightbox-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .lightbox-close {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background-color: var(--color-surface-card);
+      border: 1px solid var(--color-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-primary);
+    }
+
+    /* ==========================================================================
+       Responsive Breakpoints (Tablet >= 768px, Desktop >= 1024px)
+       ========================================================================== */
+    @media (min-width: 768px) {
+      .page-shell {
+        padding-bottom: 0;
+      }
+
+      .container {
+        padding: 0 32px;
+      }
+
+      .mobile-sticky-bar,
+      .hamburger-btn,
+      .mobile-drawer {
+        display: none !important;
+      }
+
+      .desktop-nav {
+        display: flex;
+      }
+
+      .header-call-desktop {
+        display: inline-flex;
+        min-height: 44px;
+        padding: 10px 18px;
+      }
+
+      .hero {
+        padding: 64px 0;
+      }
+
+      .hero-grid {
+        grid-template-columns: 7fr 5fr;
+        gap: 40px;
+      }
+
+      .hero-title {
+        font-size: 48px;
+      }
+
+      .hero-cta-row {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+
+      .about-grid {
+        grid-template-columns: 7fr 5fr;
+        gap: 40px;
+      }
+
+      .feature-box {
+        flex-direction: row;
+        text-align: left;
+        padding: 16px;
+        font-size: 16px;
+      }
+
+      .section-heading {
+        font-size: 34px;
+      }
+
+      .menu-card {
+        padding: 32px;
+      }
+
+      .menu-list-two-col {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        column-gap: 40px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+
+      .contact-grid {
+        grid-template-columns: 5fr 7fr;
+        gap: 32px;
+      }
+
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .footer-meta {
+        text-align: right;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+
+    <!-- 1. STICKY HEADER -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#home" class="brand">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M4 3h12v3h2a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3h-2v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V3zm12 5v7h2a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1h-2zM6 5v14h8V5H6z"/>
+          </svg>
+          <span>Café Marina</span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Hoofdnavigatie">
+          <a href="#home" data-i18n="nav_home">Home</a>
+          <a href="#menu" data-i18n="nav_menu">Menu</a>
+          <a href="#sfeer" data-i18n="nav_sfeer">Sfeer</a>
+          <a href="#openingsuren" data-i18n="nav_hours">Openingsuren</a>
+          <a href="#contact" data-i18n="nav_contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="lang-toggle" role="group" aria-label="Taalkeuze">
+            <button type="button" id="lang-nl" class="lang-btn is-active" onclick="setLanguage('nl')">NL</button>
+            <button type="button" id="lang-en" class="lang-btn" onclick="setLanguage('en')">EN</button>
+          </div>
+
+          <a href="tel:+3252357944" class="btn btn-primary header-call-desktop">
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/>
+            </svg>
+            <span data-i18n="call_us">Bel ons</span>
+          </a>
+
+          <button type="button" id="mobile-menu-btn" class="hamburger-btn" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Open menu" onclick="toggleMobileMenu()">
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav-drawer" class="mobile-drawer" aria-label="Mobiele navigatie">
+        <ul>
+          <li><a href="#home" class="nav-link" onclick="closeMobileMenu()">Home</a></li>
+          <li><a href="#menu" class="nav-link" onclick="closeMobileMenu()">Menu</a></li>
+          <li><a href="#sfeer" class="nav-link" onclick="closeMobileMenu()">Sfeer</a></li>
+          <li><a href="#openingsuren" class="nav-link" onclick="closeMobileMenu()">Openingsuren</a></li>
+          <li><a href="#contact" class="nav-link" onclick="closeMobileMenu()">Contact</a></li>
+        </ul>
+        <a href="tel:+3252357944" class="btn btn-primary" style="width: 100%;">
+          <span data-i18n="call_us_full">Bel ons (+32 52 35 79 44)</span>
+        </a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- 2. HERO -->
+      <section id="home" class="hero wood-texture">
+        <div class="container hero-grid">
+          <div>
+            <h1 class="hero-title" data-i18n="hero_title">Welkom in Café Marina</h1>
+            <p class="hero-subtitle" data-i18n="hero_subtitle">Een echt Aalsters café. Koud bier, gezellige sfeer.</p>
+
+            <div class="hero-cta-row">
+              <a href="#menu" class="btn btn-primary">
+                <span data-i18n="hero_cta_menu">Bekijk onze kaart</span>
+              </a>
+              <a href="#contact" class="btn btn-outline-cream">
+                <span data-i18n="hero_cta_find">Hoe vind je ons?</span>
+              </a>
+            </div>
+
+            <div class="hero-badges">
+              <span class="badge badge-hero" data-i18n="badge_dog">Hondvriendelijk</span>
+              <span class="badge badge-hero" data-i18n="badge_cozy">Gezellig</span>
+              <span class="badge badge-hero" data-i18n="badge_trad">Traditioneel café</span>
+            </div>
+          </div>
+
+          <div class="photo-placeholder photo-placeholder-dark" role="img" aria-label="Foto-placeholder van het interieur van Café Marina">
+            <svg class="icon icon-lg" style="color: var(--color-gold);" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M9 3L7.17 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.17L15 3H9zm3 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10z"/>
+            </svg>
+            <p class="label-title">[Foto-placeholder: Interieur Café Marina]</p>
+            <p class="label-desc">Houten lambrisering, groene hanglampen &amp; grote centrale tafel</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- GOLD DIVIDER -->
+      <div class="gold-divider" aria-hidden="true">
+        <div class="gold-divider-line"></div>
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M4 3h12v3h2a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3h-2v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V3z"/>
+        </svg>
+        <div class="gold-divider-line"></div>
+      </div>
+
+      <!-- 3. OVER ONS -->
+      <section id="over-ons" class="container about-grid">
+        <div>
+          <h2 class="section-heading" data-i18n="about_title">Over Café Marina</h2>
+          <p class="about-copy" data-i18n="about_text">
+            In Café Marina stap je binnen in een écht Vlaams bruin café waar buurtbewoners en voorbijgangers elkaar treffen aan de toog of rond de grote tafel. Onder het warme licht van de groene lampen proef je de nostalgie van vroeger, met een mooie keuze aan Belgische bieren en een fris getapt pintje. Iedereen is welkom voor een goed gesprek, een spelletje of gewoon om rustig van het leven te genieten.
+          </p>
+
+          <div class="feature-grid">
+            <div class="feature-box">
+              <span data-i18n="feat_dog">Hondvriendelijk</span>
+            </div>
+            <div class="feature-box">
+              <span data-i18n="feat_cozy">Gezellig interieur</span>
+            </div>
+            <div class="feature-box">
+              <span data-i18n="feat_beer">Belgische bieren</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="photo-placeholder photo-placeholder-light" role="img" aria-label="Foto-placeholder van de roodstenen trapgevel van Café Marina">
+          <svg class="icon icon-lg" style="color: var(--color-secondary);" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M4 6V4h16v2H4zm0 14v-6H3v-2l1-5h16l1 5v2h-1v6h-2v-6h-4v6H4zm2-2h6v-4H6v4z"/>
+          </svg>
+          <p class="label-title">[Foto-placeholder: Roodstenen trapgevel]</p>
+          <p class="label-desc">Buitenzicht Café Marina, Nedermolenstraat 7</p>
+        </div>
+      </section>
+
+      <!-- GOLD DIVIDER -->
+      <div class="gold-divider" aria-hidden="true">
+        <div class="gold-divider-line"></div>
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M4 3h12v3h2a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3h-2v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V3z"/>
+        </svg>
+        <div class="gold-divider-line"></div>
+      </div>
+
+      <!-- 4. DRANKENKAART -->
+      <section id="menu" class="menu-section">
+        <div class="menu-header">
+          <h2 class="section-heading" data-i18n="menu_title">Drankenkaart</h2>
+          <p class="section-handwritten" data-i18n="menu_subtitle">Fris uit de frigo of van 't vat</p>
+        </div>
+
+        <div class="menu-tabs" role="tablist" aria-label="Drankenkaart categorieën">
+          <button type="button" role="tab" id="tab-vat" class="menu-tab-btn" aria-selected="true" aria-controls="panel-vat" onclick="switchMenuTab('vat')">Bieren van het vat / op fles</button>
+          <button type="button" role="tab" id="tab-speciaal" class="menu-tab-btn" aria-selected="false" aria-controls="panel-speciaal" onclick="switchMenuTab('speciaal')">Speciale bieren</button>
+          <button type="button" role="tab" id="tab-wijnen" class="menu-tab-btn" aria-selected="false" aria-controls="panel-wijnen" onclick="switchMenuTab('wijnen')">Wijnen</button>
+          <button type="button" role="tab" id="tab-fris" class="menu-tab-btn" aria-selected="false" aria-controls="panel-fris" onclick="switchMenuTab('fris')">Frisdranken</button>
+          <button type="button" role="tab" id="tab-warm" class="menu-tab-btn" aria-selected="false" aria-controls="panel-warm" onclick="switchMenuTab('warm')">Warme dranken</button>
+        </div>
+
+        <article class="menu-card">
+          <div role="tabpanel" id="panel-vat" class="menu-panel" aria-labelledby="tab-vat">
+            <h3 class="menu-panel-title">Bieren van het vat / op fles</h3>
+            <ul class="menu-list">
+              <li class="menu-item"><span>Jupiler</span><span class="menu-dots"></span><span class="menu-price">€1,70</span></li>
+              <li class="menu-item"><span>Hoegaarden</span><span class="menu-dots"></span><span class="menu-price">€1,90</span></li>
+              <li class="menu-item"><span>Palm</span><span class="menu-dots"></span><span class="menu-price">€1,90</span></li>
+              <li class="menu-item"><span>Kriek Bellevue</span><span class="menu-dots"></span><span class="menu-price">€1,90</span></li>
+              <li class="menu-item"><span>Rodenbach</span><span class="menu-dots"></span><span class="menu-price">€1,90</span></li>
+              <li class="menu-item"><span>Stella Artois 0.0</span><span class="menu-dots"></span><span class="menu-price">€1,90</span></li>
+            </ul>
+          </div>
+
+          <div role="tabpanel" id="panel-speciaal" class="menu-panel" aria-labelledby="tab-speciaal" hidden>
+            <h3 class="menu-panel-title">Speciale bieren (33cl / 37cl)</h3>
+            <ul class="menu-list menu-list-two-col">
+              <li class="menu-item"><span>Duvel</span><span class="menu-dots"></span><span class="menu-price">€3,50</span></li>
+              <li class="menu-item"><span>Orval</span><span class="menu-dots"></span><span class="menu-price">€3,50</span></li>
+              <li class="menu-item"><span>Witkap</span><span class="menu-dots"></span><span class="menu-price">€3,50</span></li>
+              <li class="menu-item"><span>Kwaremont</span><span class="menu-dots"></span><span class="menu-price">€3,50</span></li>
+              <li class="menu-item"><span>Leffe Blond</span><span class="menu-dots"></span><span class="menu-price">€3,50</span></li>
+              <li class="menu-item"><span>Leffe Bruin</span><span class="menu-dots"></span><span class="menu-price">€3,50</span></li>
+              <li class="menu-item"><span>Affligem Blond</span><span class="menu-dots"></span><span class="menu-price">€3,50</span></li>
+              <li class="menu-item"><span>Affligem Bruin</span><span class="menu-dots"></span><span class="menu-price">€3,50</span></li>
+              <li class="menu-item"><span>Filou</span><span class="menu-dots"></span><span class="menu-price">€3,50</span></li>
+            </ul>
+          </div>
+
+          <div role="tabpanel" id="panel-wijnen" class="menu-panel" aria-labelledby="tab-wijnen" hidden>
+            <h3 class="menu-panel-title">Wijnen</h3>
+            <ul class="menu-list">
+              <li class="menu-item"><span>Porto wit / rood</span><span class="menu-dots"></span><span class="menu-price">€2,50</span></li>
+              <li class="menu-item"><span>Martini wit</span><span class="menu-dots"></span><span class="menu-price">€2,50</span></li>
+              <li class="menu-item"><span>Witte wijn</span><span class="menu-dots"></span><span class="menu-price">€2,50</span></li>
+              <li class="menu-item"><span>Cava</span><span class="menu-dots"></span><span class="menu-price">€4,00</span></li>
+            </ul>
+          </div>
+
+          <div role="tabpanel" id="panel-fris" class="menu-panel" aria-labelledby="tab-fris" hidden>
+            <h3 class="menu-panel-title">Frisdranken</h3>
+            <ul class="menu-list">
+              <li class="menu-item"><span>Plat en bruiswater</span><span class="menu-dots"></span><span class="menu-price">€1,70</span></li>
+              <li class="menu-item"><span>Coca-Cola</span><span class="menu-dots"></span><span class="menu-price">€1,70</span></li>
+              <li class="menu-item"><span>Coca-Cola Light</span><span class="menu-dots"></span><span class="menu-price">€1,70</span></li>
+              <li class="menu-item"><span>Fanta</span><span class="menu-dots"></span><span class="menu-price">€1,70</span></li>
+              <li class="menu-item"><span>Sprite</span><span class="menu-dots"></span><span class="menu-price">€1,70</span></li>
+            </ul>
+          </div>
+
+          <div role="tabpanel" id="panel-warm" class="menu-panel" aria-labelledby="tab-warm" hidden>
+            <h3 class="menu-panel-title">Warme dranken</h3>
+            <ul class="menu-list">
+              <li class="menu-item"><span>Koffie</span><span class="menu-dots"></span><span class="menu-price">€1,90</span></li>
+              <li class="menu-item"><span>Deca</span><span class="menu-dots"></span><span class="menu-price">€1,90</span></li>
+              <li class="menu-item"><span>Thee</span><span class="menu-dots"></span><span class="menu-price">€1,90</span></li>
+            </ul>
+          </div>
+
+          <div class="menu-footer">
+            <p class="menu-footnote">Prijzen onder voorbehoud (voorbeelddata, te bevestigen met eigenaar).</p>
+            <span class="cash-badge">[Enkel cash betaling: bevestigen met eigenaar]</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- GOLD DIVIDER -->
+      <div class="gold-divider" aria-hidden="true">
+        <div class="gold-divider-line"></div>
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M4 3h12v3h2a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3h-2v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V3z"/>
+        </svg>
+        <div class="gold-divider-line"></div>
+      </div>
+
+      <!-- 5. SFEER (GALLERY) -->
+      <section id="sfeer" class="container">
+        <h2 class="section-heading" data-i18n="gallery_title">Sfeer</h2>
+        <p class="section-handwritten" data-i18n="gallery_caption">Zo gezellig is het bij ons</p>
+
+        <div class="gallery-grid">
+          <button type="button" class="gallery-card" onclick="openLightbox('Interieur met groene hanglampen', 'De warme houten wanden en typische groene café-lampen.')">
+            <div class="gallery-thumb"><span>[Foto-placeholder 1]</span></div>
+            <p class="gallery-label">Groene hanglampen</p>
+          </button>
+
+          <button type="button" class="gallery-card" onclick="openLightbox('De grote centrale tafel', 'Samen een pintje drinken of een kaartje leggen aan de centrale tafel.')">
+            <div class="gallery-thumb"><span>[Foto-placeholder 2]</span></div>
+            <p class="gallery-label">De grote centrale tafel</p>
+          </button>
+
+          <button type="button" class="gallery-card" onclick="openLightbox('Gasten aan de toog', 'Gezellige babbels met buurtbewoners aan de houten toog.')">
+            <div class="gallery-thumb"><span>[Foto-placeholder 3]</span></div>
+            <p class="gallery-label">Gasten aan de toog</p>
+          </button>
+
+          <button type="button" class="gallery-card" onclick="openLightbox('Bierkaart & Jupiler', 'De papieren drankenkaart met een fris flesje Jupiler op het viltje.')">
+            <div class="gallery-thumb"><span>[Foto-placeholder 4]</span></div>
+            <p class="gallery-label">Drankenkaart &amp; Jupiler</p>
+          </button>
+
+          <button type="button" class="gallery-card" onclick="openLightbox('De roodstenen gevel', 'Het karaktervolle trapgevel-gebouw van Café Marina in Aalst.')">
+            <div class="gallery-thumb"><span>[Foto-placeholder 5]</span></div>
+            <p class="gallery-label">Roodstenen trapgevel</p>
+          </button>
+
+          <button type="button" class="gallery-card" onclick="openLightbox('Fietsen voor de deur', 'Een geliefde stopplaats voor wielertoeristen en fietsers.')">
+            <div class="gallery-thumb"><span>[Foto-placeholder 6]</span></div>
+            <p class="gallery-label">Fietsen voor de deur</p>
+          </button>
+        </div>
+      </section>
+
+      <!-- 6. OPENINGSUREN -->
+      <section id="openingsuren" class="hours-section wood-texture">
+        <div class="hours-container">
+          <div class="hours-header">
+            <h2 class="section-heading" data-i18n="hours_title">Openingsuren</h2>
+            <span class="badge badge-live" role="status">
+              <span class="badge-live-dot" aria-hidden="true"></span>
+              <span data-i18n="hours_live">Vandaag open tot 00:00</span>
+            </span>
+          </div>
+
+          <article class="hours-card">
+            <dl class="hours-list">
+              <div><dt>Maandag</dt><dd>[uren in te vullen]</dd></div>
+              <div><dt>Dinsdag</dt><dd>[uren in te vullen]</dd></div>
+              <div><dt>Woensdag</dt><dd>[uren in te vullen]</dd></div>
+              <div><dt>Donderdag</dt><dd>[uren in te vullen]</dd></div>
+              <div><dt>Vrijdag</dt><dd>[uren in te vullen]</dd></div>
+              <div><dt>Zaterdag</dt><dd>[uren in te vullen]</dd></div>
+              <div><dt>Zondag</dt><dd>[uren in te vullen]</dd></div>
+            </dl>
+            <p class="dog-note" data-i18n="hours_dog">Hond welkom</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 7. LOCATIE EN CONTACT -->
+      <section id="contact" class="container contact-section">
+        <h2 class="section-heading" data-i18n="contact_title">Locatie &amp; Contact</h2>
+
+        <div class="contact-grid">
+          <article class="contact-card">
+            <div class="contact-info">
+              <div class="contact-row">
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/>
+                </svg>
+                <div>
+                  <p style="font-weight: 700; color: var(--color-primary);">Café Marina</p>
+                  <p>Nedermolenstraat 7, 9310 Aalst, België</p>
+                </div>
+              </div>
+
+              <div class="contact-row">
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/>
+                </svg>
+                <a href="tel:+3252357944" class="contact-phone-link">+32 52 35 79 44</a>
+              </div>
+
+              <p class="bike-note" data-i18n="contact_bike">Gemakkelijk te bereiken met de fiets</p>
+            </div>
+
+            <div class="contact-actions">
+              <a href="https://www.google.com/maps/dir/?api=1&destination=Nedermolenstraat+7,+9310+Aalst,+Belgi%C3%AB" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                <span data-i18n="contact_route">Route plannen</span>
+              </a>
+              <a href="tel:+3252357944" class="btn btn-outline-brown">
+                <span>Bel +32 52 35 79 44</span>
+              </a>
+            </div>
+          </article>
+
+          <div class="photo-placeholder photo-placeholder-light" role="img" aria-label="Kaart-placeholder voor Nedermolenstraat 7, 9310 Aalst">
+            <svg class="icon icon-lg" style="color: var(--color-secondary);" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M15 4l-6 2-5-2v15l5 2 6-2 5 2V6l-5-2zm-6 14l-3-1.2V6.8L9 8v10zm4-1.33l-2 .66V7.33l2-.66v10zm5 1.13l-3-1.2V6.6l3 1.2v10z"/>
+            </svg>
+            <p class="label-title">[Kaart-placeholder: Google Maps]</p>
+            <p class="label-desc">Pin: Nedermolenstraat 7, 9310 Aalst, België</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 8. FOOTER -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <p style="font-family: var(--font-serif); font-size: 20px; font-weight: 700; margin-bottom: 4px;">Café Marina</p>
+          <p style="opacity: 0.9;">Nedermolenstraat 7, 9310 Aalst, België — Tel: +32 52 35 79 44</p>
+        </div>
+
+        <div class="footer-meta">
+          <span class="demo-badge" data-i18n="footer_demo">Demo-website. Niet de officiële site.</span>
+          <p style="font-size: 14px; opacity: 0.75;">© 2026 Café Marina Aalst</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- STICKY MOBILE BOTTOM BAR -->
+    <div class="mobile-sticky-bar">
+      <a href="tel:+3252357944" class="btn btn-primary" data-i18n="sticky_call">Bel ons</a>
+      <a href="https://www.google.com/maps/dir/?api=1&destination=Nedermolenstraat+7,+9310+Aalst,+Belgi%C3%AB" target="_blank" rel="noopener noreferrer" class="btn btn-outline-cream" data-i18n="sticky_route">Route</a>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox-modal" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-dialog">
+      <div class="lightbox-top">
+        <h3 id="lightbox-title" class="menu-panel-title" style="margin: 0;">Foto</h3>
+        <button type="button" class="lightbox-close" aria-label="Sluit foto" onclick="closeLightbox()">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.3 5.71L12 12l6.3 6.29-1.41 1.41L10.59 13.4 4.29 19.7 2.88 18.29 9.17 12 2.88 5.71 4.29 4.3l6.3 6.3 6.29-6.3z"/>
+          </svg>
+        </button>
+      </div>
+      <div class="gallery-thumb" style="margin-bottom: 14px;">
+        <span>[Vergrote foto-placeholder]</span>
+      </div>
+      <p id="lightbox-desc"></p>
+    </div>
+  </div>
+
+  <script>
+    function toggleMobileMenu() {
+      var drawer = document.getElementById('mobile-nav-drawer');
+      var btn = document.getElementById('mobile-menu-btn');
+      var isOpen = drawer.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+
+    function closeMobileMenu() {
+      var drawer = document.getElementById('mobile-nav-drawer');
+      var btn = document.getElementById('mobile-menu-btn');
+      drawer.classList.remove('is-open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+
+    function switchMenuTab(cat) {
+      var panels = document.querySelectorAll('.menu-panel');
+      panels.forEach(function (panel) {
+        panel.hidden = true;
+      });
+      document.getElementById('panel-' + cat).hidden = false;
+
+      var tabs = document.querySelectorAll('.menu-tab-btn');
+      tabs.forEach(function (tab) {
+        tab.setAttribute('aria-selected', 'false');
+      });
+      document.getElementById('tab-' + cat).setAttribute('aria-selected', 'true');
+    }
+
+    function openLightbox(title, desc) {
+      document.getElementById('lightbox-title').textContent = title;
+      document.getElementById('lightbox-desc').textContent = desc;
+      document.getElementById('lightbox-modal').hidden = false;
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox-modal').hidden = true;
+    }
+
+    var translations = {
+      nl: {
+        hero_title: 'Welkom in Café Marina',
+        hero_subtitle: 'Een echt Aalsters café. Koud bier, gezellige sfeer.',
+        hero_cta_menu: 'Bekijk onze kaart',
+        hero_cta_find: 'Hoe vind je ons?',
+        badge_dog: 'Hondvriendelijk',
+        badge_cozy: 'Gezellig',
+        badge_trad: 'Traditioneel café',
+        about_title: 'Over Café Marina',
+        menu_title: 'Drankenkaart',
+        menu_subtitle: "Fris uit de frigo of van 't vat",
+        gallery_title: 'Sfeer',
+        gallery_caption: 'Zo gezellig is het bij ons',
+        hours_title: 'Openingsuren',
+        hours_live: 'Vandaag open tot 00:00',
+        hours_dog: 'Hond welkom',
+        contact_title: 'Locatie & Contact',
+        contact_route: 'Route plannen',
+        sticky_call: 'Bel ons',
+        sticky_route: 'Route',
+        call_us: 'Bel ons',
+        footer_demo: 'Demo-website. Niet de officiële site.'
+      },
+      en: {
+        hero_title: 'Welcome to Café Marina',
+        hero_subtitle: 'A true Aalst brown pub. Cold beer, warm atmosphere.',
+        hero_cta_menu: 'View our menu',
+        hero_cta_find: 'How to find us',
+        badge_dog: 'Dog-friendly',
+        badge_cozy: 'Cozy',
+        badge_trad: 'Traditional pub',
+        about_title: 'About Café Marina',
+        menu_title: 'Drinks Menu',
+        menu_subtitle: 'Cold from the fridge or on tap',
+        gallery_title: 'Atmosphere',
+        gallery_caption: 'Cozy moments at our place',
+        hours_title: 'Opening Hours',
+        hours_live: 'Open today until 00:00',
+        hours_dog: 'Dogs welcome',
+        contact_title: 'Location & Contact',
+        contact_route: 'Get directions',
+        sticky_call: 'Call us',
+        sticky_route: 'Directions',
+        call_us: 'Call us',
+        footer_demo: 'Demo website. Not the official site.'
+      }
+    };
+
+    function setLanguage(lang) {
+      document.getElementById('lang-nl').classList.toggle('is-active', lang === 'nl');
+      document.getElementById('lang-en').classList.toggle('is-active', lang === 'en');
+      document.documentElement.lang = lang;
+
+      var dict = translations[lang];
+      Object.keys(dict).forEach(function (key) {
+        var nodes = document.querySelectorAll('[data-i18n="' + key + '"]');
+        nodes.forEach(function (el) {
+          el.textContent = dict[key];
+        });
+      });
+    }
+  </script>
+</body>
+</html>
